@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Parmar | AI-Enabled Full Stack Developer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <style>
+        /* -------------------------------------------------
+  ✨ FUTURISTIC LIQUID LIGHT THEME CSS
+--------------------------------------------------*/
+
+        /* --- Custom Colors & Base Theme --- */
+        :root {
+            --color-bg: #F8FAFC;
+            --color-surface: #FFFFFF;
+            --color-charcoal: #0F172A;
+            --color-violet: #6F3AFF;
+            --color-blue: #3D6DFF;
+            --color-cyan: #0891B2;
+        }
+
+        body {
+            background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 40%, #F8FAFC 100%);
+            background-attachment: fixed;
+            color: #334155;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.025em;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- Decorative Background --- */
+        .bg-decoration {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(61, 109, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(61, 109, 255, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 20%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 20%, transparent 100%);
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.55;
+            animation: orbDrift 18s ease-in-out infinite;
+        }
+
+        .bg-orb-1 {
+            width: 420px;
+            height: 420px;
+            top: -8%;
+            right: -5%;
+            background: radial-gradient(circle, rgba(111, 58, 255, 0.22) 0%, transparent 70%);
+            animation-delay: 0s;
+        }
+
+        .bg-orb-2 {
+            width: 360px;
+            height: 360px;
+            bottom: 10%;
+            left: -8%;
+            background: radial-gradient(circle, rgba(8, 145, 178, 0.18) 0%, transparent 70%);
+            animation-delay: -6s;
+        }
+
+        .bg-orb-3 {
+            width: 300px;
+            height: 300px;
+            top: 45%;
+            left: 55%;
+            background: radial-gradient(circle, rgba(61, 109, 255, 0.15) 0%, transparent 70%);
+            animation-delay: -12s;
+        }
+
+        .bg-box {
+            position: absolute;
+            border-radius: 20px;
+            border: 1px solid rgba(111, 58, 255, 0.1);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow:
+                0 8px 32px rgba(61, 109, 255, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            animation: floatBox 22s ease-in-out infinite;
+        }
+
+        .bg-box-1 {
+            width: 120px;
+            height: 120px;
+            top: 12%;
+            left: 6%;
+            --box-rotate: 12deg;
+            animation-delay: 0s;
+        }
+
+        .bg-box-2 {
+            width: 80px;
+            height: 80px;
+            top: 28%;
+            right: 8%;
+            border-radius: 16px;
+            --box-rotate: -18deg;
+            animation-delay: -4s;
+        }
+
+        .bg-box-3 {
+            width: 140px;
+            height: 140px;
+            bottom: 22%;
+            right: 12%;
+            border-radius: 24px;
+            --box-rotate: 25deg;
+            animation-delay: -8s;
+        }
+
+        .bg-box-4 {
+            width: 64px;
+            height: 64px;
+            bottom: 35%;
+            left: 10%;
+            border-radius: 14px;
+            --box-rotate: -8deg;
+            animation-delay: -14s;
+        }
+
+        .bg-box-5 {
+            width: 96px;
+            height: 96px;
+            top: 58%;
+            left: 4%;
+            border-radius: 18px;
+            --box-rotate: 32deg;
+            animation-delay: -10s;
+        }
+
+        .bg-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(8, 145, 178, 0.12);
+            background: transparent;
+            animation: floatBox 26s ease-in-out infinite reverse;
+        }
+
+        .bg-ring-1 {
+            width: 200px;
+            height: 200px;
+            top: 18%;
+            right: 18%;
+            --box-rotate: 0deg;
+            animation-delay: -2s;
+        }
+
+        .bg-ring-2 {
+            width: 140px;
+            height: 140px;
+            bottom: 12%;
+            left: 22%;
+            border-color: rgba(111, 58, 255, 0.1);
+            --box-rotate: 0deg;
+            animation-delay: -16s;
+        }
+
+        .bg-dot-cluster {
+            position: absolute;
+            display: grid;
+            grid-template-columns: repeat(3, 6px);
+            gap: 10px;
+            opacity: 0.35;
+        }
+
+        .bg-dot-cluster span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(61, 109, 255, 0.35);
+        }
+
+        .bg-dot-cluster-1 {
+            top: 42%;
+            right: 6%;
+        }
+
+        .bg-dot-cluster-2 {
+            bottom: 28%;
+            left: 18%;
+        }
+
+        @keyframes floatBox {
+            0%, 100% {
+                transform: translateY(0) rotate(var(--box-rotate, 12deg));
+            }
+            50% {
+                transform: translateY(-18px) rotate(calc(var(--box-rotate, 12deg) + 6deg));
+            }
+        }
+
+        @keyframes orbDrift {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(20px, -15px) scale(1.05);
+            }
+            66% {
+                transform: translate(-15px, 10px) scale(0.95);
+            }
+        }
+
+        header,
+        section,
+        footer,
+        #scrollTopBtn {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .bg-box-3,
+            .bg-box-5,
+            .bg-ring-2,
+            .bg-dot-cluster-2 {
+                display: none;
+            }
+
+            .bg-box-1 {
+                width: 72px;
+                height: 72px;
+            }
+
+            .bg-box-2 {
+                width: 56px;
+                height: 56px;
+            }
+
+            .bg-orb-1 {
+                width: 260px;
+                height: 260px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bg-box,
+            .bg-orb,
+            .bg-ring {
+                animation: none;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 10px rgba(8, 145, 178, 0.12);
+        }
+
+        /* --- Base Liquid Glass Aesthetic --- */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow:
+                0 4px 30px rgba(15, 23, 42, 0.06),
+                0 0 15px rgba(8, 145, 178, 0.08);
+            transition: all 0.4s ease-out;
+        }
+
+        /* --- Accent Highlights (Hovers/Active) --- */
+        .neon-glow-text {
+            color: var(--color-cyan);
+            text-shadow: 0 0 8px rgba(8, 145, 178, 0.35);
+        }
+
+        .neon-hover:hover {
+            color: var(--color-cyan);
+            text-shadow: 0 0 8px rgba(8, 145, 178, 0.4);
+        }
+
+        .neon-border {
+            border: 2px solid var(--color-cyan);
+            box-shadow: 0 0 15px rgba(8, 145, 178, 0.2);
+        }
+
+        /* --- Primary Gradient Button --- */
+        .premium-btn {
+            background: linear-gradient(90deg, var(--color-violet) 0%, var(--color-blue) 100%);
+            box-shadow: 0 10px 30px rgba(61, 109, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .premium-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(111, 58, 255, 0.6);
+        }
+
+        /* --- Project Card Hover Effect --- */
+        .project-card {
+            transition: all 0.4s ease-out;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-cyan);
+            box-shadow:
+                0 10px 40px rgba(15, 23, 42, 0.1),
+                0 0 25px rgba(8, 145, 178, 0.15);
+        }
+
+
+        /* --- Glass Pill Navigation --- */
+
+        /* Base Pill: Inherits liquid-glass for aesthetics */
+        .glass-pill {
+            /* Inherits liquid-glass base */
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            user-select: none;
+            flex-shrink: 0;
+            white-space: nowrap;
+
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+        }
+
+        /* Active Pill (Gradient highlight) */
+        .active-pill {
+            background: linear-gradient(90deg, var(--color-violet) 0%, var(--color-blue) 100%);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border: 1px solid transparent;
+            box-shadow:
+                0 8px 32px rgba(61, 109, 255, 0.25),
+                0 0 15px 4px rgba(8, 145, 178, 0.2);
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .active-pill .nav-link {
+            color: #FFFFFF !important;
+        }
+
+        /* Inactive Pill (Soft Glass) */
+        .inactive-pill {
+            background-color: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Navbar Wrapper */
+        #navbar-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        /* Intro Screen */
+        #intro-screen {
+            background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 50%, #F8FAFC 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s ease-out;
+        }
+
+
+        /* Typed cursor */
+        .typed-cursor {
+            font-size: 2.5rem;
+            color: var(--color-cyan);
+            text-shadow: 0 0 10px rgba(8, 145, 178, 0.4);
+        }
+
+        /* Scroll top btn */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 90;
+            display: none;
+            background: linear-gradient(90deg, var(--color-violet), var(--color-blue));
+            box-shadow: 0 4px 20px rgba(61, 109, 255, 0.35);
+            color: #FFFFFF;
+        }
+
+        #scrollTopBtn:hover {
+            background: linear-gradient(90deg, var(--color-blue), var(--color-cyan));
+            box-shadow: 0 6px 25px rgba(61, 109, 255, 0.45);
+        }
+
+
+        /* Mobile adjustments */
+        @media (max-width: 640px) {
+            .glass-pill {
+                padding: 0.4rem 0.75rem;
+                gap: 0.75rem;
+                font-size: 0.875rem;
+            }
+
+            #navbar-wrapper {
+                margin: 0 10px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .glass-pill {
+                padding: 0.7rem 2rem;
+                gap: 2rem;
+                font-size: 1rem;
+            }
+
+            #navbar-wrapper {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body class="text-slate-700">
+
+    <div class="bg-decoration" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-box bg-box-1"></div>
+        <div class="bg-box bg-box-2"></div>
+        <div class="bg-box bg-box-3"></div>
+        <div class="bg-box bg-box-4"></div>
+        <div class="bg-box bg-box-5"></div>
+        <div class="bg-ring bg-ring-1"></div>
+        <div class="bg-ring bg-ring-2"></div>
+        <div class="bg-dot-cluster bg-dot-cluster-1">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+        <div class="bg-dot-cluster bg-dot-cluster-2">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div id="intro-screen">
+        <div id="intro-content" class="text-center text-cyan-600">
+            <h1 class="text-3xl font-bold tracking-widest animate-pulse mb-6">MY PROFILE</h1>
+            <i id="intro-icon" class="fas fa-laptop-code text-6xl mb-4 hidden neon-glow-text"></i>
+            <div id="intro-icons-secondary" class="text-3xl space-x-4 mt-2 hidden neon-glow-text">
+                <i class="fab fa-github"></i>
+                <i class="fas fa-code"></i>
+            </div>
+            <p id="intro-designer" class="mt-4 hidden">Meet Parmar</p>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 p-4 w-full flex justify-center">
+        <nav id="navbar-wrapper"></nav>
+    </header>
+
+    <section id="home" class="container mx-auto px-4 py-16 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <div class="space-y-6 lg:order-1 order-2">
+                <span
+                    class="inline-block px-4 py-2 text-sm font-medium text-blue-700 bg-blue-100 rounded-full neon-border">
+                    Fresher · Open to Full-Stack Roles
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-slate-900">
+                    Hi, I'm Meet
+                </h1>
+
+                <p
+                    class="text-3xl md:text-5xl font-semibold text-cyan-600 min-h-[50px] md:min-h-[70px] border-l-2 flex items-center border-cyan-500 pl-4">
+                    <span id="typed-text"></span>
+                </p>
+
+                <p class="text-lg text-slate-600 max-w-lg">
+                    Aspiring AI-Enabled Full Stack Developer skilled in JavaScript, React, and TailwindCSS. I build modern web
+                    applications — from AI resume builders to e-commerce platforms — with clean code and AI-assisted
+                    development tools.
+                </p>
+
+                <div
+                    class="flex flex-col md:flex-row items-start md:items-center space-y-2 md:space-y-0 md:space-x-8 text-sm text-slate-500">
+                    <span class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-cyan-600"></i> Based in
+                        Rajkot, Gujarat</span>
+                    <span class="text-cyan-600 font-bold">Available Now</span>
+                </div>
+
+                <div class="flex space-x-4 pt-4">
+                    <a href="#contact"
+                        class="px-6 py-3 text-white font-semibold rounded-lg shadow-md transition duration-300 premium-btn">
+                        Contact Me
+                    </a>
+                    <a href="https://erp.topsint.com/storage/student_resumes/file_6a207a0f3653c2807.pdf" target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-6 py-3 border border-cyan-600 text-cyan-600 font-semibold rounded-lg hover:bg-cyan-50 transition duration-300 neon-hover">
+                        Download CV
+                    </a>
+                </div>
+
+                <div class="flex space-x-5 pt-4 text-2xl text-slate-500">
+                    <a href="https://github.com/Meetparmar2004" target="_blank" rel="noopener noreferrer"
+                        class="transition duration-200 neon-hover" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/meet-parmar-b0240b338/" target="_blank"
+                        rel="noopener noreferrer" class="transition duration-200 neon-hover" aria-label="LinkedIn"><i
+                            class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="flex justify-center lg:justify-end lg:order-2 order-1">
+                <div class="relative w-72 h-72 md:w-96 md:h-[22rem]">
+                    <div
+                        class="absolute inset-0 rounded-full bg-gradient-to-br from-violet-300 via-blue-300 to-cyan-300 opacity-40 blur-2xl">
+                    </div>
+                    <div
+                        class="relative w-full h-full rounded-2xl liquid-glass neon-border overflow-hidden p-5 flex flex-col">
+                        <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span
+                                class="flex-1 ml-2 h-7 rounded-md bg-slate-100 text-[10px] md:text-xs text-slate-500 flex items-center px-3 font-mono truncate">meet-parmar.dev</span>
+                        </div>
+                        <div class="flex-1 font-mono text-[11px] md:text-xs space-y-2 text-left leading-relaxed">
+                            <p><span class="text-purple-400">const</span> <span class="text-cyan-600">developer</span> =
+                                {</p>
+                            <p class="pl-4"><span class="text-slate-500">name:</span> <span class="text-green-600">'Meet
+                                    Parmar'</span>,</p>
+                            <p class="pl-4"><span class="text-slate-500">role:</span> <span class="text-green-600">'Full
+                                    Stack Developer'</span>,</p>
+                            <p class="pl-4"><span class="text-slate-500">stack:</span> [<span
+                                    class="text-amber-600">'React'</span>, <span
+                                    class="text-amber-600">'JavaScript'</span>, <span
+                                    class="text-amber-600">'TailwindCSS'</span>]</p>
+                            <p>};</p>
+                            <p class="pt-1"><span class="text-purple-400">export default</span> <span
+                                    class="text-cyan-600">developer</span>;</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-cyan-600">
+                                <i class="fas fa-laptop-code text-xl neon-glow-text"></i>
+                                <span class="text-xs text-slate-500 font-mono">Web Developer</span>
+                            </div>
+                            <div class="flex space-x-3 text-lg text-cyan-600">
+                                <i class="fab fa-react neon-glow-text"></i>
+                                <i class="fab fa-js-square neon-glow-text"></i>
+                                <i class="fab fa-html5 neon-glow-text"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="border-slate-200 my-12">
+
+    <section id="about" class="container mx-auto px-4 py-12">
+        <p class="text-center text-sm font-semibold text-slate-500 tracking-widest uppercase mb-10">About Me</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+
+            <div class="lg:col-span-2 space-y-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900">
+                    Building AI-Enabled Full Stack Solutions
+                </h2>
+                <p class="text-slate-600 text-lg">
+                    I'm an aspiring AI-Enabled Full Stack Developer currently pursuing a Bachelor of Engineering in
+                    Computer Science & Engineering at Sanjaybhai Rajguru College of Engineering and a MERN Stack
+                    Development Program at TOPS Technologies, with a Diploma in Computer Engineering.
+                </p>
+                <p class="text-slate-600 text-lg">
+                    Skilled in JavaScript, React, HTML, CSS, and TailwindCSS. I use AI-assisted development tools
+                    like ChatGPT, Gemini, and Cursor to build scalable web applications — from AI resume builders to
+                    e-commerce platforms and productivity apps.
+                </p>
+            </div>
+
+            <div class="flex justify-center lg:justify-start">
+                <div
+                    class="w-64 h-64 rounded-2xl liquid-glass neon-border flex flex-col items-center justify-center p-6 text-center">
+                    <i class="fas fa-graduation-cap text-4xl text-cyan-600 mb-4 neon-glow-text"></i>
+                    <p class="text-slate-900 font-semibold">Fresher</p>
+                    <p class="text-slate-600 text-sm mt-2">Diploma · December 2025</p>
+                    <p class="text-slate-500 text-xs mt-1">Bachelor of Engineering · Expected 2028</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16">
+            <h3 class="text-2xl font-bold mb-8 text-center text-slate-900">Skills & Education</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+
+                <div class="p-6 rounded-lg liquid-glass neon-border project-card">
+                    <h4 class="text-xl font-bold mb-2 text-cyan-600">Technical Skills</h4>
+                    <p class="text-slate-700 text-sm">JavaScript, React, TailwindCSS</p>
+                    <p class="text-slate-500 text-xs mt-2">HTML, CSS, MUI, JSON Server, Git, Vercel</p>
+                </div>
+
+                <div class="p-6 rounded-lg liquid-glass neon-border project-card">
+                    <h4 class="text-xl font-bold mb-2 text-cyan-600">Education</h4>
+                    <p class="text-slate-700 text-sm">Diploma in Computer Engineering</p>
+                    <p class="text-slate-500 text-xs mt-2">A.V. Parekh Technical Institute · Dec 2025</p>
+                    <p class="text-slate-700 text-sm mt-3">BE (Computer Science & Engineering) · Pursuing</p>
+                    <p class="text-slate-500 text-xs mt-2">Sanjaybhai Rajguru College of Engineering · Expected 2028</p>
+                </div>
+
+                <div class="p-6 rounded-lg liquid-glass neon-border project-card">
+                    <h4 class="text-xl font-bold mb-2 text-cyan-600">Training</h4>
+                    <p class="text-slate-700 text-sm">MERN Stack Development with AI Tools</p>
+                    <p class="text-slate-500 text-xs mt-2">TOPS Technologies · 2025 – Present</p>
+                </div>
+
+                <div class="p-6 rounded-lg liquid-glass neon-border project-card">
+                    <h4 class="text-xl font-bold mb-2 text-cyan-600">AI Tools</h4>
+                    <p class="text-slate-700 text-sm">ChatGPT, Gemini, Cursor, Claude</p>
+                    <p class="text-slate-500 text-xs mt-2">GitHub Copilot, Antigravity</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16">
+            <h3 class="text-2xl font-bold mb-8 text-center text-slate-900">Achievements</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="p-5 rounded-lg liquid-glass project-card">
+                    <i class="fas fa-trophy text-2xl text-cyan-600 mb-3"></i>
+                    <p class="text-slate-700 text-sm">First Prize — District Level Chess Tournament</p>
+                </div>
+                <div class="p-5 rounded-lg liquid-glass project-card">
+                    <i class="fas fa-medal text-2xl text-cyan-600 mb-3"></i>
+                    <p class="text-slate-700 text-sm">State Level Qualifier — Khel Mahakumbh Chess</p>
+                </div>
+                <div class="p-5 rounded-lg liquid-glass project-card">
+                    <i class="fas fa-certificate text-2xl text-cyan-600 mb-3"></i>
+                    <p class="text-slate-700 text-sm">Wadhvani Foundation Employability Skills · 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="border-slate-200 my-12">
+
+    <section id="projects" class="container mx-auto px-4 py-12">
+        <p class="text-center text-sm font-semibold text-slate-500 tracking-widest uppercase mb-4">Projects</p>
+        <h2 class="text-4xl font-bold text-center mb-12 text-slate-900">Featured Work</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <div class="rounded-lg overflow-hidden transition duration-300 liquid-glass project-card">
+                <div
+                    class="h-48 bg-gradient-to-br from-violet-200 via-blue-200 to-slate-100 flex flex-col items-center justify-center">
+                    <i class="fas fa-file-alt text-5xl text-cyan-600 neon-glow-text mb-2"></i>
+                    <span class="text-xs text-slate-600 font-mono">Resume Crown</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-slate-900">Resume Builder — Resume Crown</h3>
+                    <p class="text-slate-600 text-sm mb-4">Full-stack resume builder with dynamic templates and real-time
+                        preview. Includes pre-built static content suggestions, with AI-powered suggestions planned for
+                        a future update.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">React</span>
+                        <span class="bg-teal-100 text-teal-700 text-xs px-2 py-1 rounded">TailwindCSS</span>
+                        <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded">Laravel</span>
+                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded">MySQL</span>
+                    </div>
+                    <div class="flex space-x-3">
+                        <a href="https://github.com/Meetparmar2004/Resume-Crown-Test" target="_blank"
+                            rel="noopener noreferrer" class="text-slate-500 transition neon-hover"><i
+                                class="fab fa-github mr-1"></i> GitHub</a>
+                        <a href="https://resume-crown-test.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="text-cyan-600 hover:text-cyan-700 font-medium transition neon-hover"><i
+                                class="fas fa-external-link-alt mr-1"></i> Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-lg overflow-hidden transition duration-300 liquid-glass project-card">
+                <div
+                    class="h-48 bg-gradient-to-br from-red-100 via-rose-100 to-slate-100 flex flex-col items-center justify-center">
+                    <i class="fas fa-shoe-prints text-5xl text-cyan-600 neon-glow-text mb-2"></i>
+                    <span class="text-xs text-slate-600 font-mono">NIKE E-Store</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-slate-900">Nike E-Store Website</h3>
+                    <p class="text-slate-600 text-sm mb-4">Responsive Nike e-commerce demo with product catalog, cart,
+                        wishlist, checkout, and JSON Server API integration for dynamic product management.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">React</span>
+                        <span class="bg-teal-100 text-teal-700 text-xs px-2 py-1 rounded">TailwindCSS</span>
+                        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">JSON Server</span>
+                    </div>
+                    <div class="flex space-x-3">
+                        <a href="https://github.com/Meetparmar2004/NIKE-Shoes-Demo" target="_blank"
+                            rel="noopener noreferrer" class="text-slate-500 transition neon-hover"><i
+                                class="fab fa-github mr-1"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-lg overflow-hidden transition duration-300 liquid-glass project-card">
+                <div
+                    class="h-48 bg-gradient-to-br from-cyan-100 via-blue-100 to-slate-100 flex flex-col items-center justify-center">
+                    <i class="fas fa-tasks text-5xl text-cyan-600 neon-glow-text mb-2"></i>
+                    <span class="text-xs text-slate-600 font-mono">TODO List</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 text-slate-900">To-Do List Application</h3>
+                    <p class="text-slate-600 text-sm mb-4">Task management app with CRUD functionality and Node.js
+                        backend APIs for dynamic data handling.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">React</span>
+                        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">Node.js</span>
+                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded">MySQL</span>
+                        <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded">MUI</span>
+                    </div>
+                    <div class="flex space-x-3">
+                        <a href="https://github.com/Meetparmar2004/TODO-List" target="_blank" rel="noopener noreferrer"
+                            class="text-slate-500 transition neon-hover"><i class="fab fa-github mr-1"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <hr class="border-slate-200 my-12">
+
+    <section id="services" class="container mx-auto px-4 py-12">
+        <p class="text-center text-sm font-semibold text-slate-500 tracking-widest uppercase mb-4">Features & Services
+        </p>
+        <h2 class="text-4xl font-bold text-center mb-12 text-slate-900">What I Offer</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+            <div
+                class="p-6 liquid-glass rounded-lg text-center transition duration-300 hover:neon-border hover:bg-slate-50">
+                <div class="mb-4 flex justify-center text-cyan-600 text-4xl"><i class="fas fa-desktop"></i></div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">Web Development</h3>
+                <p class="text-slate-600 text-sm">Building fast, responsive, and visually stunning web applications using
+                    modern stacks.</p>
+            </div>
+
+            <div
+                class="p-6 liquid-glass rounded-lg text-center transition duration-300 hover:neon-border hover:bg-slate-50">
+                <div class="mb-4 flex justify-center text-cyan-600 text-4xl"><i class="fas fa-layer-group"></i></div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">Full-Stack Development</h3>
+                <p class="text-slate-600 text-sm">End-to-end MERN stack solutions with REST APIs, databases, and
+                    deployment on Vercel.</p>
+            </div>
+
+            <div
+                class="p-6 liquid-glass rounded-lg text-center transition duration-300 hover:neon-border hover:bg-slate-50">
+                <div class="mb-4 flex justify-center text-cyan-600 text-4xl"><i class="fas fa-robot"></i></div>
+                <h3 class="text-xl font-bold mb-2 text-slate-900">AI-Enabled Development</h3>
+                <p class="text-slate-600 text-sm">Integrating AI tools and assistants to build smarter, faster, and more
+                    scalable applications.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="border-slate-200 my-12">
+
+    <section id="contact" class="container mx-auto px-4 py-12">
+        <h2 class="text-4xl font-bold text-center mb-12 text-slate-900">Initiate a Collaboration</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+            <div class="space-y-6">
+                <p class="text-slate-600 text-lg">
+                    I'm a fresher full-stack developer open to new opportunities and collaborations. Let's connect — I
+                    aim for a response within 24 hours.
+                </p>
+                <div class="space-y-3">
+                    <p class="flex items-center text-slate-700 transition neon-hover"><i
+                            class="fas fa-envelope mr-3 text-cyan-600"></i> <a href="mailto:mparmar.rjt@gmail.com"
+                            class="hover:underline">mparmar.rjt@gmail.com</a></p>
+                    <p class="flex items-center text-slate-700"><i class="fas fa-phone mr-3 text-cyan-600"></i> +91 98253
+                        12228</p>
+                    <p class="flex items-center text-slate-700"><i class="fas fa-map-marker-alt mr-3 text-cyan-600"></i>
+                        Rajkot, Gujarat</p>
+                </div>
+                <div class="flex space-x-5 pt-4 text-2xl text-slate-500">
+                    <a href="https://github.com/Meetparmar2004" target="_blank" rel="noopener noreferrer"
+                        class="transition duration-200 neon-hover" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/meet-parmar-b0240b338/" target="_blank"
+                        rel="noopener noreferrer" class="transition duration-200 neon-hover" aria-label="LinkedIn"><i
+                            class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <form action="#" method="POST" class="space-y-6 liquid-glass p-8 rounded-xl">
+                <input type="text" name="name" placeholder="Your Name"
+                    class="w-full p-3 border border-slate-300 rounded-lg bg-white text-slate-900 focus:ring-cyan-500 focus:border-cyan-500"
+                    required>
+                <input type="email" name="email" placeholder="Your Email"
+                    class="w-full p-3 border border-slate-300 rounded-lg bg-white text-slate-900 focus:ring-cyan-500 focus:border-cyan-500"
+                    required>
+                <textarea name="message" placeholder="Your Project Details or Message" rows="5"
+                    class="w-full p-3 border border-slate-300 rounded-lg bg-white text-slate-900 focus:ring-cyan-500 focus:border-cyan-500"
+                    required></textarea>
+                <button type="submit"
+                    class="w-full px-6 py-3 text-white font-semibold rounded-lg shadow-md transition duration-300 premium-btn">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-slate-100 border-t border-slate-200 text-slate-900 py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold mb-4 text-slate-900">Meet Parmar</h3>
+            <div class="flex justify-center space-x-6 mb-4 text-sm text-slate-600">
+                <a href="#home" class="transition neon-hover">Home</a>
+                <a href="#about" class="transition neon-hover">About</a>
+                <a href="#projects" class="transition neon-hover">Projects</a>
+                <a href="#services" class="transition neon-hover">Services</a>
+                <a href="#contact" class="transition neon-hover">Contact</a>
+            </div>
+            <div class="flex justify-center space-x-5 mb-4 text-2xl text-slate-500">
+                <a href="https://www.linkedin.com/in/meet-parmar-b0240b338/" target="_blank" rel="noopener noreferrer"
+                    class="transition neon-hover" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Meetparmar2004" target="_blank" rel="noopener noreferrer"
+                    class="transition neon-hover" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="text-xs text-slate-500 mt-4">
+                &copy; 2026 Meet Parmar. All Rights Reserved. Designed with <span class="text-cyan-600">Liquid Glass &
+                    Light</span>.
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" class="p-3 rounded-full shadow-lg transition animate-bounce duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <script>
+        // --- 10.1. Pre-Loader Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const introScreen = document.getElementById('intro-screen');
+            const introIcon = document.getElementById('intro-icon');
+            const introIconsSecondary = document.getElementById('intro-icons-secondary');
+            const introDesigner = document.getElementById('intro-designer');
+
+            setTimeout(() => {
+                introIcon.classList.remove('hidden');
+                introIcon.classList.add('animate-bounce');
+            }, 500);
+
+            setTimeout(() => {
+                introIconsSecondary.classList.remove('hidden');
+            }, 1500);
+
+            setTimeout(() => {
+                introDesigner.classList.remove('hidden');
+            }, 2000);
+
+            setTimeout(() => {
+                introScreen.style.opacity = '0';
+                setTimeout(() => {
+                    introScreen.style.display = 'none';
+                }, 500);
+            }, 3500);
+        });
+
+        // --- 10.2. Typed.js Initialization ---
+        const typingStrings = [
+            "Full-Stack Developer",
+            "MERN Stack Developer",
+            "AI-Enabled Developer"
+        ];
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            if (document.getElementById('typed-text')) {
+                const typed = new Typed('#typed-text', {
+                    strings: typingStrings,
+                    typeSpeed: 70,
+                    backSpeed: 50,
+                    backDelay: 1500,
+                    startDelay: 4000,
+                    loop: true,
+                    cursorChar: '|',
+                });
+            }
+        });
+
+        // --- 10.3. Scroll-to-Top Button Logic ---
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.onscroll = function () {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTopBtn.style.display = "block";
+            } else {
+                scrollTopBtn.style.display = "none";
+            }
+        };
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- 10.4. Three-Pill Navigation Logic (ACTIVE) ---
+
+        // --- Configuration ---
+        const MENU_ITEMS = ['Home', 'About', 'Projects', 'Services', 'Contact'];
+        const SECTION_IDS = ['home', 'about', 'projects', 'services', 'contact'];
+        let wrapper;
+        let statusDisplay;
+        let currentActiveIndex = 0;
+        let observerInitialized = false;
+        let linkClicked = false; // Flag to stop scrollspy during click-scroll
+
+        /**
+         * Creates a dynamic <a> link element and handles the click event.
+         */
+        function createLink(text, index, isActive) {
+            const link = document.createElement('a');
+            link.href = `#${text.toLowerCase()}`;
+            link.textContent = text;
+            link.className = 'nav-link';
+            link.setAttribute('data-index', index);
+
+            if (isActive) {
+                link.classList.add('text-white', 'hover:text-white');
+            } else {
+                link.classList.add('text-slate-700', 'hover:text-cyan-600', 'neon-hover');
+            }
+
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const newIndex = parseInt(e.currentTarget.getAttribute('data-index'));
+
+                // Set flag to prevent ScrollSpy from interfering
+                linkClicked = true;
+                renderNavBar(newIndex);
+
+                // Add smooth scrolling logic
+                const targetId = e.currentTarget.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                // Clear flag after a short delay (longer than scroll animation)
+                setTimeout(() => {
+                    linkClicked = false;
+                }, 1200);
+            });
+            return link;
+        }
+
+        /**
+         * Creates a glass pill container and populates it with links.
+         */
+        function createPill(className, linkIndices, activeIndex) {
+            if (linkIndices.length === 0) return null;
+
+            const pill = document.createElement('div');
+            pill.className = `glass-pill ${className}`;
+
+            linkIndices.forEach(index => {
+                const text = MENU_ITEMS[index];
+                const isActive = (index === activeIndex);
+                const link = createLink(text, index, isActive);
+                pill.appendChild(link);
+            });
+
+            return pill;
+        }
+
+        /**
+         * Main rendering function: applies the grouping logic based on the active index.
+         */
+        function renderNavBar(activeIndex) {
+            // Optimization: If the active index hasn't changed, skip re-render
+            if (activeIndex === currentActiveIndex && wrapper && wrapper.firstChild) return;
+
+            if (!wrapper) return;
+
+            wrapper.innerHTML = '';
+            currentActiveIndex = activeIndex;
+
+            // Define the three required groups: A, Active, C
+            const groupAIndices = Array.from({ length: activeIndex }, (_, i) => i);
+            const activePillIndices = [activeIndex];
+            const groupCIndices = Array.from({ length: MENU_ITEMS.length - 1 - activeIndex }, (_, i) => i + activeIndex + 1);
+
+            // Create and append the pills in the correct order (A, Active, C)
+            const groupA = createPill('inactive-pill', groupAIndices, activeIndex);
+            if (groupA) {
+                wrapper.appendChild(groupA);
+            }
+
+            const activePill = createPill('active-pill', activePillIndices, activeIndex);
+            if (activePill) {
+                wrapper.appendChild(activePill);
+            }
+
+            const groupC = createPill('inactive-pill', groupCIndices, activeIndex);
+            if (groupC) {
+                wrapper.appendChild(groupC);
+            }
+
+            if (statusDisplay) {
+                statusDisplay.textContent = MENU_ITEMS[activeIndex];
+            }
+        }
+
+        // 🛠️ CORRECTED Intersection Observer (ScrollSpy) Logic
+        function observeSections() {
+            if (observerInitialized) return;
+
+            const sections = SECTION_IDS.map(id => document.getElementById(id)).filter(el => el);
+
+            // Defines the scroll boundary for intersection.
+            const observer = new IntersectionObserver((entries) => {
+                if (linkClicked) return;
+
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        const newIndex = SECTION_IDS.indexOf(id);
+
+                        if (newIndex !== -1 && newIndex !== currentActiveIndex) {
+                            renderNavBar(newIndex);
+                        }
+                    }
+                });
+            }, {
+                // Top margin of -100px ensures intersection is checked well below the sticky navbar.
+                // Bottom margin of -80% ensures the intersection only counts if the section occupies most of the remaining view area.
+                rootMargin: '-100px 0px -80% 0px',
+                threshold: 0
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            observerInitialized = true;
+        }
+
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            wrapper = document.getElementById('navbar-wrapper');
+            statusDisplay = document.getElementById('active-status');
+
+            renderNavBar(0);
+
+            // Start observing sections for scrollspy
+            observeSections();
+        });
+
+    </script>
+</body>
+
+</html>
